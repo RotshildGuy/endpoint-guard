@@ -24,7 +24,7 @@ last hours.
 
 ## Tech stack
 
-Java 21, Spring Boot 3 (Web, Data JPA, Validation, Actuator), Hibernate, H2 (local) / PostgreSQL (Docker),
+Java 21, Spring Boot 3 (Web, Data JPA, Validation, Actuator), Hibernate, H2 (local) / PostgreSQL (Docker, not tested yet),
 JUnit 5, MockMvc, AssertJ, Docker, GitHub Actions.
 
 ## Architecture
@@ -70,7 +70,7 @@ mvn spring-boot:run
 
 The app starts on `http://localhost:8080` with an in-memory H2 database and a `default` policy.
 
-Or with PostgreSQL in Docker:
+A PostgreSQL setup with Docker Compose is included, but it has not been tested yet. The tests and local runs use H2:
 
 ```bash
 docker compose up --build
