@@ -60,16 +60,26 @@ class AgentLifecycleTest {
         Agent agent = new Agent("host-1", "Windows 11", "1.0.0", policy, T0);
         agent.isolate();
 
-        agent.release(T0.plusSeconds(120));
+        agent.release();
 
         assertThat(agent.getStatus()).isEqualTo(AgentStatus.OFFLINE);
+    }
+
+    @Test
+    void releaseDoesNotChangeLastSeen() {
+        Agent agent = new Agent("host-1", "Windows 11", "1.0.0", policy, T0);
+        agent.isolate();
+
+        agent.release();
+
+        assertThat(agent.getLastSeen()).isEqualTo(T0);
     }
 
     @Test
     void releaseKeepsOnlineAgentOnline() {
         Agent agent = new Agent("host-1", "Windows 11", "1.0.0", policy, T0);
 
-        agent.release(T0.plusSeconds(120));
+        agent.release();
 
         assertThat(agent.getStatus()).isEqualTo(AgentStatus.ONLINE);
     }
@@ -79,7 +89,7 @@ class AgentLifecycleTest {
         Agent agent = new Agent("host-1", "Windows 11", "1.0.0", policy, T0);
         agent.markOffline();
 
-        agent.release(T0.plusSeconds(120));
+        agent.release();
 
         assertThat(agent.getStatus()).isEqualTo(AgentStatus.OFFLINE);
     }

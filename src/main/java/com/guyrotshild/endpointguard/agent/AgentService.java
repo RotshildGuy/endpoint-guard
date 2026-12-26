@@ -95,7 +95,7 @@ public class AgentService {
     @Transactional
     public AgentResponse release(Long agentId) {
         Agent agent = findAgent(agentId);
-        agent.release(clock.instant());
+        agent.release();
         log.info("Agent {} released from isolation", agentId);
         return AgentResponse.from(agent);
     }

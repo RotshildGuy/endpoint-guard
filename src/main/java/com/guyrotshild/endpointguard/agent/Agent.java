@@ -82,7 +82,11 @@ public class Agent {
         status = AgentStatus.ISOLATED;
     }
 
-    public void release(Instant now) {
+    /**
+     * Ends isolation. The server has not heard from the machine yet, so it becomes OFFLINE and lastSeen is unchanged;
+     * the next heartbeat brings it back ONLINE.
+     */
+    public void release() {
         if (status == AgentStatus.ISOLATED) {
             status = AgentStatus.OFFLINE;
         }
