@@ -178,6 +178,24 @@ class EndpointGuardApiTest {
     }
 
     @Test
+    void createdPolicyResponseCarriesTheStoredVersion() throws Exception {
+        MvcResult created = mvc.perform(post("/api/policies").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "tools-%s", "mode": "PREVENT", "blockUnsanctionedAiTools": true,
+                                 "allowedAiTools": ["cursor"]}
+                                """.formatted(UUID.randomUUID())))
+                .andExpect(status().isCreated())
+                .andReturn();
+        String body = created.getResponse().getContentAsString();
+        long policyId = ((Number) JsonPath.read(body, "$.id")).longValue();
+        int createdVersion = JsonPath.read(body, "$.version");
+
+        mvc.perform(get("/api/policies/{id}", policyId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.version").value(createdVersion));
+    }
+
+    @Test
     void duplicatePolicyNameIsRejected() throws Exception {
         String body = """
                 {"name": "dup-%s", "mode": "DETECT", "blockUnsanctionedAiTools": false}

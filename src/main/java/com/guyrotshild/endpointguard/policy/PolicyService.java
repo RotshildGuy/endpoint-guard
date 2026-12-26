@@ -42,7 +42,8 @@ public class PolicyService {
         }
         Policy policy = new Policy(request.name(), request.mode(), request.blockUnsanctionedAiTools(),
                 request.allowedAiTools(), clock.instant());
-        return PolicyResponse.from(policies.save(policy));
+        // flush so the response carries the stored version (saving the allowed tools increments it)
+        return PolicyResponse.from(policies.saveAndFlush(policy));
     }
 
     @Transactional
