@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/endpointguard}
+    username: ${DB_USER:endpointguard}
+    password: ${DB_PASSWORD:endpointguard}
+  h2:
+    console:
+      enabled: false
