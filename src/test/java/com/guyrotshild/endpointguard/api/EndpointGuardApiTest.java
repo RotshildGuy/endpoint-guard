@@ -90,6 +90,18 @@ class EndpointGuardApiTest {
 
         mvc.perform(post("/api/agents/{id}/release", agentId))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("OFFLINE"));
+
+        mvc.perform(post("/api/agents/{id}/release", agentId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("OFFLINE"));
+
+        mvc.perform(post("/api/agents/{id}/heartbeat", agentId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ONLINE"));
+
+        mvc.perform(post("/api/agents/{id}/release", agentId))
+                .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ONLINE"));
     }
 

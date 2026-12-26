@@ -83,8 +83,9 @@ public class Agent {
     }
 
     public void release(Instant now) {
-        status = AgentStatus.ONLINE;
-        lastSeen = now;
+        if (status == AgentStatus.ISOLATED) {
+            status = AgentStatus.OFFLINE;
+        }
     }
 
     public void assignPolicy(Policy policy) {
